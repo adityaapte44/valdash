@@ -86,13 +86,17 @@ def build(data_dir="data", focus_puuid: str | None = None, trade_window_ms: int 
 
     # per-match trend for squad players
     pm = M.player_table(t, k, pr, by=("match_id", "puuid")).reset_index()
-    pm = pm[pm.puuid.isin(squad)].merge(t["matches"][["match_id", "started_at", "map"]], on="match_id")
+    pm = pm[pm.puuid.isin(squad)].merge(
+        t["matches"][["match_id", "started_at", "map", "focus_rounds", "opp_rounds"]], on="match_id")
+    pm = pm.merge(mp[["match_id", "puuid", "agent"]], on=["match_id", "puuid"], how="left")
+    pm["won"] = pm.focus_rounds > pm.opp_rounds
+    pm["score"] = pm.focus_rounds.astype(str) + "–" + pm.opp_rounds.astype(str)
     pm = pm.merge(ident, left_on="puuid", right_index=True).sort_values(["puuid", "started_at"])
     pm["match_no"] = pm.groupby("puuid").cumcount() + 1
     g = pm.groupby("puuid")
-    pm["hs_pct_roll5"] = (g["headshots"].transform(lambda s: s.rolling(5, 1).sum())
-                          / g["hits"].transform(lambda s: s.rolling(5, 1).sum()))
-    pm["kast_roll5"] = g["kast"].transform(lambda s: s.rolling(5, 1).mean())
+    pm["hs_pct_roll5"] = (g["headshots"].transform(lambda s: s.rolling(5, min_periods=3).sum())
+                          / g["hits"].transform(lambda s: s.rolling(5, min_periods=3).sum()))
+    pm["kast_roll5"] = g["kast"].transform(lambda s: s.rolling(5, min_periods=3).mean())
     pm["date"] = pm.started_at.dt.strftime("%Y-%m-%d")
 
     names = pt["name"]

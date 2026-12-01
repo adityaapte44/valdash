@@ -1,0 +1,19 @@
+# Dark esports stat-site theme; values mirror valdash/theme.py (design/SPEC.md section f).
+[theme]
+base = "dark"
+primaryColor = "#FF5468"
+backgroundColor = "#0B0F17"
+secondaryBackgroundColor = "#131A26"
+textColor = "#ECE8E1"
+font = "sans serif"
+borderColor = "#263043"
+linkColor = "#5CC8FF"
+baseRadius = "8px"
+headingFont = "'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif"
+
+[theme.sidebar]
+backgroundColor = "#0F1520"
+secondaryBackgroundColor = "#131A26"
+
+[client]
+toolbarMode = "minimal"

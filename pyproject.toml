@@ -9,7 +9,7 @@ description = "VALORANT match performance analytics in Pandas: accuracy, engagem
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Aryan Bhattacharya" }]
+authors = [{ name = "Aditya Apte" }]
 dependencies = ["pandas>=2.1", "numpy>=1.24", "plotly>=5.18"]
 
 [project.optional-dependencies]

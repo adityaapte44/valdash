@@ -103,10 +103,10 @@ class FakeClient:
 def test_fetch_caches_and_writes_focus(synth_dir, tmp_path):
     ms = [json.loads(f.read_text())["data"] for f in sorted((synth_dir / "raw").glob("*.json"))]
     c = FakeClient(ms)
-    out = fetch("Aryan", ms[0]["players"][0]["tag"], count=4, data_dir=tmp_path, client=c, log=lambda *_: None)
+    out = fetch("Rook", ms[0]["players"][0]["tag"], count=4, data_dir=tmp_path, client=c, log=lambda *_: None)
     assert out["saved"] == 4 and out["puuid"] == "sq-0"
     assert json.loads((tmp_path / "focus.json").read_text())["puuid"] == "sq-0"
-    again = fetch("Aryan", ms[0]["players"][0]["tag"], count=4, data_dir=tmp_path, client=c, log=lambda *_: None)
+    again = fetch("Rook", ms[0]["players"][0]["tag"], count=4, data_dir=tmp_path, client=c, log=lambda *_: None)
     assert again["saved"] == 0 and again["already_had"] == 4
 
 

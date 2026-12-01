@@ -27,6 +27,8 @@ def main(argv=None):
     r = sub.add_parser("report", help="write a static HTML report")
     r.add_argument("--out", default="site/index.html")
     r.add_argument("--trade-window", type=int, default=5000)
+    r.add_argument("--inline-js", action="store_true",
+                   help="embed plotly.js (~4.5 MB) so the report works offline; default loads it from a CDN")
 
     e = sub.add_parser("export", help="write dashboard datasets as JSON")
     e.add_argument("--out", default="out")
@@ -52,7 +54,7 @@ def main(argv=None):
     elif a.cmd == "report":
         from .pipeline import build
         from .report import render
-        print(f"Wrote {render(build(a.data, trade_window_ms=a.trade_window), a.out)}")
+        print(f"Wrote {render(build(a.data, trade_window_ms=a.trade_window), a.out, inline_js=a.inline_js)}")
     elif a.cmd == "export":
         from .export import run
         print(run(a.data, a.out, trade_window_ms=a.trade_window))

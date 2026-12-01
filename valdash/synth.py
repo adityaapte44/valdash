@@ -28,7 +28,7 @@ SITES = {"A": (2500.0, 7500.0), "B": (7500.0, 7500.0)}
 ATK_SPAWN, DEF_SPAWN = (5000.0, 1000.0), (5000.0, 9500.0)
 
 SQUAD = [
-    ("Aryan", "Duelist", "Jett"), ("Kestrel", "Initiator", "Sova"),
+    ("Rook", "Duelist", "Jett"), ("Kestrel", "Initiator", "Sova"),
     ("Moss", "Controller", "Omen"), ("Vanta", "Sentinel", "Killjoy"),
     ("Lumen", "Initiator", "Fade"),
 ]

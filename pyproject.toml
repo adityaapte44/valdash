@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "valdash"
+version = "0.1.0"
+description = "VALORANT match performance analytics in Pandas: accuracy, engagement-speed proxies and team coordination."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Aryan Bhattacharya" }]
+dependencies = ["pandas>=2.1", "numpy>=1.24", "plotly>=5.18"]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.46"]
+dev = ["pytest>=7", "streamlit>=1.46"]
+
+[project.scripts]
+valdash = "valdash.cli:main"
+
+[tool.setuptools]
+packages = ["valdash"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,9 @@
+# match data (your own matches stay local; regenerate samples with `valdash synth`)
+data/
+out/
+site/
+.env
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
